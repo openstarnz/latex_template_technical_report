@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{varwidth}
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+%\usepackage{algorithm}%
+%\usepackage{algorithmicx}%
+%\usepackage{algpseudocode}%
+\usepackage{listings}
+% these packages are beyond the Springer Nature requreiments
+%\usepackage{wrapfig}
+\usepackage{orcidlink}
+\usepackage{physics}
+\usepackage{a4, color}
+\usepackage{setspace}
+\usepackage{standalone}
+\usepackage{amsmath, amsthm, amssymb, empheq}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{anysize}
+%\usepackage{fancyhdr}
+\usepackage{indentfirst}
+\usepackage{gensymb}
+\usepackage{esint}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{cancel}
+\usepackage{url}
+\usetikzlibrary{shapes.geometric, arrows,automata}
+\usepackage[symbol]{footmisc}
+\usepackage{natbib}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{accents}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\graphicspath{ {images/} }
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{lipsum}
+\usepackage[inkscapelatex=false]{svg}
+\usepackage[ddmmyyyy]{datetime}
+\usepackage[default]{opensans}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage[parfill]{parskip}
+\usepackage{enumitem}
+\usepackage{float}
+\setlist[enumerate]{label*=\arabic*.}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{table/search path={figures/tikz/}}
+\usetikzlibrary{er,positioning,bayesnet}
+\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{external}
+\tikzexternalize[prefix=TikzFigures/] % need to add shell-escape
+\tikzexternaldisable
+%\newcommand{\inputtikz}[1]{\tikzexternalenable\tikzsetnextfilename{#1}\input{figures/tikz/#1.tikz}\tikzexternaldisable}
+%\newcommand{\inputtikz}[1]{\tikzsetnextfilename{#1}\input{figure/#1.tex}}
+%\newcommand{\inputtikz}[1]{\includegraphics{TikzFigures/#1.pdf}}
+%\newcommand{\inputtikz}[1]{\includegraphics{#1.pdf}}
+\newcommand{\inputtikz}[1]{\tikzsetnextfilename{#1}\input{figures/tikz/#1.tikz}}
+% You can set the margine of the text by setting the top, bottom, left and right properties. Also, if using more than one columns, you can change the columnsep property to set the seperation space between two columns.
+\usepackage[a4paper,top=30mm,bottom=30mm,columnsep=6mm,left=20mm,right=20mm]{geometry}
+
+% uncommnet and change the following two commands to set seperation line width between coulmns.
+
+% \setlength{\columnsep}{1cm}
+% \setlength{\columnseprule}{0.6pt}
+
+%########################## Paper Meta data #########################
+% You can change the variables in the following section to set them globally thrghout the whole paper.
+
+% COMMENT THIS OUT WHEN COMPLETE
+%\usepackage{draftwatermark}
+%\SetWatermarkText{\textbf{\textit{DRAFT}}}
+
+% Title of the report
+\newcommand{\reporttitle}{Title here}
+\newcommand{\shorttitle}{Short Title}
+
+% Full name of the author(s)
+\newcommand{\authorname}{Author lists}
+
+% Module code
+\newcommand{\reportcode}{OSTR-XXX}
+
+% Revision
+\newcommand{\revision}{A}
+
+% Name of team
+\newcommand{\teamname}{Team Name}
+
+% Section header variables (Please Ignore these)
+\newcommand{\sectionname}{temp}
+\newcommand{\subsectionname}{temp}
+%########################## Paper Meta data #########################
+
+
+%########################## Styling #########################
+% Change to OpenStar approved font :)
+\fontfamily{l}\selectfont
+\definecolor{osorange}{RGB}{250, 180, 0}
+\definecolor{osorangedark}{RGB}{255, 123, 0}
+\definecolor{osgrey}{RGB}{68, 69, 69} % Nice
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[L]{\includegraphics[width=0.2\textwidth]{images/logo.jpg}}
+\fancyhead[R]{
+    \vspace{\fill}
+    
+    \textcolor{osgrey}{\reportcode \hspace{1ex} \textbf{Rev. \revision}}
+
+    \vspace{\fill}
+}
+
+\fancyfoot{}
+\fancyfoot[L]{\textcolor{osgrey}{\textbf{\teamname} \hspace{1ex} $\vert$ \hspace{1ex}\shorttitle}}
+\fancyfoot[R]{\textcolor{osgrey}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headsep}{1.5cm}
+% \renewcommand{\footrulewidth}{0.2pt}
+
+\titleformat{\section}{\color{osorangedark}\normalfont\LARGE\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\color{osorangedark}\normalfont\large\bfseries\itshape}{\thesubsection.}{1em}{}
+\renewcommand{\cfttoctitlefont}{\color{osorangedark}\normalfont\LARGE\bfseries}
+
+\DeclareCaptionLabelSeparator{bar}{\space\textbar\space}
+\captionsetup{font={footnotesize, it, color=osgrey}, labelsep=bar}
+
+\setlength{\parindent}{0pt}
+
+
+\title{Transport equations in dipole}
+\author{Jerome Guterl}
+\date{March 2026}
+
+\newcommand{\dpart}[1]{\frac{\partial#1}{\partial t}}
+\newcommand{\derivt}[1]{\frac{d#1}{d t}}
+
+\newcommand{\dparui}[1]{\frac{\partial#1}{\partial u_i}}
+\newcommand{\dparuone}[1]{\frac{\partial#1}{\partial u_1}}
+\newcommand{\dparutwo}[1]{\frac{\partial#1}{\partial u_2}}
+\newcommand{\dparuthree}[1]{\frac{\partial#1}{\partial u_3}}
+
+\newcommand{\dparpsi}[1]{\frac{\partial#1}{\partial \psi}}
+\newcommand{\dparrho}[1]{\frac{\partial#1}{\partial \rho}}
+\newcommand{\dparR}[1]{\frac{\partial#1}{\partial R}}
+\newcommand{\dparr}[1]{\frac{\partial#1}{\partial r}}
+\newcommand{\dparZ}[1]{\frac{\partial#1}{\partial Z}}
+\newcommand{\dparZZ}[1]{\frac{\partial^2#1}{\partial Z^2}}
+\newcommand{\dparRR}[1]{\frac{\partial^2#1}{\partial R^2}}
+\newcommand{\dparphi}[1]{\frac{\partial#1}{\partial \phi}}
+\newcommand{\dparzeta}[1]{\frac{\partial#1}{\partial \zeta}}
+
+\newcommand{\dparphiphi}[1]{\frac{\partial^2#1}{\partial \phi^2}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\tbv}{\tilde{\mathbf{v}}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\tbB}{\tilde{\mathbf{B}}}
+\newcommand{\mB}{\overline{B}}
+\newcommand{\tv}{\tilde{v}}
+\newcommand{\ts}{\tilde{s}}
+\newcommand{\ms}{\overline{s}}
+\newcommand{\tn}{\tilde{n}}
+\newcommand{\tp}{\tilde{p}}
+\newcommand{\mv}{\overline{v}}
+\newcommand{\mn}{\overline{n}}
+\newcommand{\mmp}{\overline{p}}
+\newcommand{\mpsi}{\overline{\psi}}
+\newcommand{\mbv}{\overline{\mathbf{v}}}
+\newcommand{\tB}{\tilde{{B}}}
+
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bc}{\mathbf{c}}
+
+\newcommand{\hephi}{\mathbf{\hat{e}_\phi}}
+\newcommand{\hepsi}{\mathbf{\hat{e}_\psi}}
+\newcommand{\hezeta}{\mathbf{\hat{e}_\zeta}}
+\newcommand{\hell}{\mathbf{\hat{e}_\ell}}
+\newcommand{\rttensor}[1]{\overline{\overline{#1}}}
+\newcommand{\bbchi}{\rttensor{\mathbf{\chi}}}
+
+ %tableau 
+\begin{document}
+
+\vspace*{5ex}
+{
+    \large\textit{\textcolor{osgrey}{Technical Report}}
+}
+
+\vspace{2ex}
+\begin{flushleft}
+{\fontsize{35pt}{35pt}\selectfont\textbf{\textit{\textcolor{osorangedark}{\reporttitle}}}}
+\end{flushleft}
+\vspace{2ex}
+
+{\Large\textit{\textcolor{osgrey}{\authorname}}}
+
+\vspace{1ex}
+
+{\large\textcolor{osgrey}{\textbf{\teamname}}}
+
+\vspace{2ex}
+
+{\large\textcolor{osgrey}{\textit{\reportcode} \hspace{1ex}\textbf{Rev. \revision}}}
+
+\vspace{1ex}
+{\textit{\today}}
+\vspace{5ex}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% CONTENT HERE  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Abstract}
+
+
+\vspace*{\fill}
+\section{Introduction}
+
+ \end{document}
